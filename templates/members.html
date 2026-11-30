@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Your friends · OurCircle{% endblock %}
+{% block content %}
+<section class="simple-page wide-page">
+  <div class="eyebrow">THE PEOPLE</div><h1>Your circle</h1><p class="muted">Only the four invited accounts belong here.</p>
+  <div class="member-grid">
+    {% for person in people %}
+    <article class="panel member-card"><div class="member-avatar">{{ person.display_name[:1]|upper }}</div><h3>{{ person.display_name }}</h3><span>@{{ person.username }}</span><p>{{ person.bio or 'Here for the good moments.' }}</p><div class="member-meta">{{ person.post_count }} posts <span>·</span> Joined {{ person.created_at[:10] }}</div></article>
+    {% endfor %}
+    {% for n in range(max_members - people|length) %}
+    <article class="member-card empty-member"><div class="empty-member-icon">＋</div><h3>A spot for a friend</h3><span>Invite-only</span><p>Share one of your private invite codes to fill this spot.</p></article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+  
