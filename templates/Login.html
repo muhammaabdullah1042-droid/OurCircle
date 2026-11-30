@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Sign in · OurCircle{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-copy">
+    <div class="eyebrow"><span class="pulse"></span> YOUR PRIVATE SPACE</div>
+    <h1>Four friends.<br><span>One little universe.</span></h1>
+    <p>Share moments, catch up in the group chat, and keep your circle close.</p>
+    <div class="member-chip"><span class="avatar-stack"><i>A</i><i>F</i><i>Y</i><i>+</i></span><span>{{ member_count }} / {{ max_members }} members</span></div>
+  </div>
+  <div class="auth-card">
+    <div class="card-kicker">WELCOME BACK</div><h2>Sign in</h2><p class="muted">Your circle has been waiting.</p>
+    <form method="post" class="form-stack">
+      <label>Username<input name="username" autocomplete="username" placeholder="Your username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+      <button class="primary-btn full" type="submit">Enter OurCircle <span>→</span></button>
+    </form>
+    <p class="auth-switch">New to the circle? <a href="{{ url_for('register') }}">Join with an invite</a></p>
+  </div>
+</section>
+{% endblock %}
