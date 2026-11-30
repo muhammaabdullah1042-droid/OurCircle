@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Your feed · OurCircle{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><div class="eyebrow">YOUR PRIVATE COMMUNITY</div><h1>Hey, {{ current_user.display_name.split(' ')[0] }} <span class="wave">✦</span></h1><p class="muted">A fresh little moment from your circle.</p></div>
+  <a class="soft-btn" href="{{ url_for('chat') }}">Open group chat <span>↗</span></a>
+</section>
+<div class="content-grid">
+  <section class="main-column">
+    <div class="panel composer">
+      <div class="section-heading"><div><span class="card-kicker">SHARE A MOMENT</span><h3>What's happening?</h3></div><span class="composer-icon">✎</span></div>
+      <form action="{{ url_for('create_post') }}" method="post" enctype="multipart/form-data">
+        <textarea name="caption" maxlength="1500" placeholder="Tell your friends something..."></textarea>
+        <div class="composer-bottom"><label class="upload-label">＋ Add photo/video<input type="file" name="media" accept="image/*,video/mp4,video/webm,video/quicktime"></label><button class="primary-btn" type="submit">Post it <span>→</span></button></div>
+        <p class="tiny-note">Images and videos up to 40 MB. Everyone in the circle can see your post.</p>
+      </form>
+    </div>
+    {% for post in posts %}
+    <article class="panel post-card">
+      <div class="post-head"><div class="avatar">{{ post.display_name[:1]|upper }}</div><div class="post-author"><strong>{{ post.display_name }}</strong><span>@{{ post.username }} · {{ post.created_at[:16].replace('T', ' ') }} UTC</span></div><span class="post-menu">•••</span></div>
+      {% if post.caption %}<p class="post-caption">{{ post.caption }}</p>{% endif %}
+      {% if post.media_filename %}
+        {% if post.media_kind == 'video' %}<video class="post-media" controls preload="metadata"><source src="{{ url_for('uploaded_file', filename=post.media_filename) }}"></video>
+        {% else %}<img class="post-media" src="{{ url_for('uploaded_file', filename=post.media_filename) }}" alt="Shared by {{ post.display_name }}">{% endif %}
+      {% endif %}
+      <div class="post-actions">
+        <form method="post" action="{{ url_for('toggle_like', post_id=post.id) }}"><button class="action-btn {{ 'liked' if post.liked else '' }}" type="submit">{{ '♥' if post.liked else '♡' }} <span>{{ post.like_count }}</span></button></form>
+        <span class="action-static">☰ <span>{{ post.comment_count }} comments</span></span>
+      </div>
+      <div class="comments">
+        {% for comment in post.comments %}
+          <div class="comment-line"><strong>{{ comment.display_name }}</strong><span>{{ comment.body }}</span></div>
+        {% endfor %}
+        <form method="post" action="{{ url_for('add_comment', post_id=post.id) }}" class="comment-form"><input name="body" maxlength="500" placeholder="Write a comment..." required><button type="submit" aria-label="Send comment">↗</button></form>
+      </div>
+    </article>
+    {% else %}
+    <div class="empty-state"><div class="empty-orbit">✦</div><h3>Your feed starts here</h3><p>Share the first photo, thought or tiny win with your friends.</p></div>
+    {% endfor %}
+  </section>
+  <aside class="side-column">
+    <div class="panel side-panel"><span class="card-kicker">YOUR CIRCLE</span><div class="circle-count"><strong>{{ member_count }}</strong><span>/ {{ max_members }}</span></div><p class="muted">friends in this space</p><div class="progress-track"><span style="width: {{ (member_count / max_members * 100)|int }}%"></span></div><a class="text-link" href="{{ url_for('members') }}">Meet the members →</a></div>
+    <div class="panel side-panel mini-chat"><div class="mini-chat-icon">✧</div><h3>Good conversations live here.</h3><p class="muted">Drop a message, share a laugh, plan your next hangout.</p><a class="primary-btn full" href="{{ url_for('chat') }}">Go to group chat →</a></div>
+    <div class="side-note">Small circle. Big memories.<br><span>Made for your four.</span></div>
+  </aside>
+</div>
+{% endblock %}
