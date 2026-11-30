@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>{% block title %}OurCircle{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('feed') if current_user else url_for('login') }}">
+      <span class="brand-mark">O</span><span>Our<span class="brand-accent">Circle</span></span>
+    </a>
+    {% if current_user %}
+    <nav class="nav-links">
+      <a href="{{ url_for('feed') }}" class="{{ 'active' if request.endpoint == 'feed' else '' }}">Feed</a>
+      <a href="{{ url_for('chat') }}" class="{{ 'active' if request.endpoint == 'chat' else '' }}">Chat</a>
+      <a href="{{ url_for('members') }}" class="{{ 'active' if request.endpoint == 'members' else '' }}">Friends</a>
+      <a href="{{ url_for('profile') }}" class="{{ 'active' if request.endpoint == 'profile' else '' }}">Profile</a>
+    </nav>
+    <div class="top-user"><span class="online-dot"></span><span>{{ current_user.display_name }}</span>
+      <form method="post" action="{{ url_for('logout') }}"><button class="logout-btn" type="submit">Log out</button></form>
+    </div>
+    {% endif %}
+  </header>
+  <main class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-stack">{% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">A little corner for your circle <span>·</span> Created by Muhammad Abdullah</footer>
+  {% block scripts %}{% endblock %}
+</body>
+    </html>
+      
