@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Join · OurCircle{% endblock %}
+{% block content %}
+<section class="auth-layout compact-auth">
+  <div class="auth-copy">
+    <div class="eyebrow"><span class="pulse"></span> INVITE ONLY</div>
+    <h1>Come on in.<br><span>Your people are here.</span></h1>
+    <p>OurCircle has room for only four accounts. You'll need a one-time invite code from the creator.</p>
+    <div class="member-chip"><span class="online-dot"></span><span>{{ member_count }} / {{ max_members }} spots taken</span></div>
+  </div>
+  <div class="auth-card">
+    <div class="card-kicker">JOIN YOUR FRIENDS</div><h2>Create account</h2><p class="muted">Keep your invite code private.</p>
+    <form method="post" class="form-stack">
+      <label>Your name<input name="display_name" maxlength="40" placeholder="How friends know you" required></label>
+      <label>Username<input name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="letters_numbers" required></label>
+      <label>Password<input name="password" type="password" minlength="10" autocomplete="new-password" placeholder="At least 10 characters" required></label>
+      <label>One-time invite code<input name="invite_code" autocomplete="off" placeholder="Paste your private code" required></label>
+      <button class="primary-btn full" type="submit">Join OurCircle <span>→</span></button>
+    </form>
+    <p class="auth-switch">Already joined? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}
