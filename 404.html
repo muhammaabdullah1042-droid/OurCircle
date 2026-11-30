@@ -1,3 +1,0 @@
-{% extends "base.html" %}
-{% block title %}Not found · OurCircle{% endblock %}
-{% block content %}<div class="empty-state"><div class="empty-orbit">?</div><h3>That page isn't here</h3><p>Let's get you back to your circle.</p><a class="primary-btn" href="{{ url_for('feed') if current_user else url_for('login') }}">Go back →</a></div>{% endblock %}
