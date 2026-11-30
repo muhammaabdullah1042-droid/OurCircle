@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ourcircle
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: /var/data
+      - key: CREATOR_USERNAME
+        value: abdullah
+      - key: CREATOR_NAME
+        value: Muhammad Abdullah
+      - key: CREATOR_PASSWORD
+        sync: false
+      - key: INVITE_CODES
+        sync: false
+        
+    disk:
+      name: ourcircle-data
+      mountPath: /var/data
+      sizeGB: 1
+      
