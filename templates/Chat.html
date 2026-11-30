@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Group chat · OurCircle{% endblock %}
+{% block content %}
+<section class="chat-page">
+  <div class="chat-heading"><div><div class="eyebrow">THE GROUP CHAT</div><h1>Circle chat <span class="online-dot"></span></h1><p class="muted">One room, all four friends. Be kind to each other.</p></div><a class="soft-btn" href="{{ url_for('feed') }}">← Back to feed</a></div>
+  <div class="panel chat-panel">
+    <div class="chat-topline"><div class="avatar-stack"><i>O</i><i>C</i><i>+</i></div><div><strong>OurCircle crew</strong><span>{{ member_count }} members</span></div><span class="chat-live"><i></i> GROUP SPACE</span></div>
+    <div class="message-list" id="message-list" data-current-user="{{ current_user.username }}">
+      {% for message in messages %}
+      <div class="message-row {{ 'mine' if message.username == current_user.username else '' }}" data-id="{{ message.id }}">
+        {% if message.username != current_user.username %}<div class="avatar small-avatar">{{ message.display_name[:1]|upper }}</div>{% endif %}
+        <div class="message-bubble"><span class="message-name">{{ 'You' if message.username == current_user.username else message.display_name }}</span><p>{{ message.body }}</p><time>{{ message.created_at[11:16] }} UTC</time></div>
+      </div>
+      {% endfor %}
+      {% if not messages %}<div class="chat-empty" id="chat-empty"><div>✧</div><strong>It's quiet in here...</strong><span>Send the first message.</span></div>{% endif %}
+    </div>
+    <form class="chat-compose" id="chat-form"><input id="chat-input" maxlength="2000" placeholder="Message your circle..." autocomplete="off" required><button type="submit" aria-label="Send message">↑</button></form>
+    <p class="tiny-note chat-warning">This is a shared group chat, not end-to-end encrypted. All members can read messages.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/chat.js') }}"></script>{% endblock %}
