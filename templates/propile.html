@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Your profile · OurCircle{% endblock %}
+{% block content %}
+<section class="simple-page">
+  <div class="eyebrow">YOUR SPACE</div><h1>Your profile</h1><p class="muted">Let your friends know what to call you.</p>
+  <div class="panel profile-panel"><div class="profile-avatar">{{ user.display_name[:1]|upper }}</div><div class="profile-handle">@{{ user.username }}</div>
+    <form method="post" class="form-stack profile-form">
+      <label>Display name<input name="display_name" maxlength="40" value="{{ user.display_name }}" required></label>
+      <label>Bio<textarea name="bio" maxlength="180" placeholder="A little about you...">{{ user.bio }}</textarea></label>
+      <button class="primary-btn" type="submit">Save changes →</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
